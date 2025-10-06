@@ -13,7 +13,6 @@ import java.util.stream.Collectors;
 public class MockHttpServletResponse implements HttpServletResponse {
 
     private int status;
-    private String description;
     private final Headers headers = new Headers();
     private final ByteArrayServletOutputStream outputStream =
             new ByteArrayServletOutputStream();
