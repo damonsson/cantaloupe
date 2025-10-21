@@ -1,10 +1,5 @@
 package edu.illinois.library.cantaloupe.resource;
 
-import edu.illinois.library.cantaloupe.Application;
-import edu.illinois.library.cantaloupe.Application;
-import edu.illinois.library.cantaloupe.delegate.DelegateProxy;
-import edu.illinois.library.cantaloupe.delegate.DelegateProxyService;
-import edu.illinois.library.cantaloupe.delegate.UnavailableException;
 import edu.illinois.library.cantaloupe.http.ContentTypeNegotiator;
 import edu.illinois.library.cantaloupe.http.Method;
 import edu.illinois.library.cantaloupe.http.Reference;
@@ -18,6 +13,14 @@ import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.regex.Pattern;
+import java.util.stream.Collectors;
+
+/**
+ * <p>Abstract HTTP resource. Instances should subclass and override one or
+ * more of the HTTP-method-specific methods {@link #doGET()} etc., and may
+ * optionally use {@link #doInit()} and {@link #destroy()}.</p>
+ *
  * <p>Unlike {@link jakarta.servlet.http.HttpServlet}s, instances are only used
  * once and not shared across threads.</p>
  */
